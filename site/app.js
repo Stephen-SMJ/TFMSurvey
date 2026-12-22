@@ -6,7 +6,6 @@
   const D = window.TFM_DATA;
   if (!D) return;
 
-  // ---------- Utilities ----------
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
     String(s ?? "")
@@ -21,7 +20,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
   async function copyText(text, okMsg) {
@@ -46,25 +45,14 @@
   }
 
   function linkBtn(link) {
-    const cls =
-      link.type === "paper"
-        ? "lbtn-paper"
-        : link.type === "gh"
-        ? "lbtn-gh"
-        : link.type === "hf"
-        ? "lbtn-hf"
-        : "";
+    const cls = link.type === "paper" ? "lbtn-paper" : "";
     return `<a class="lbtn ${cls}" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`;
   }
 
-  // ---------- Theme Toggle ----------
+  // ---------- Theme Toggle (default light archival paper) ----------
   const root = document.documentElement;
   const savedTheme = localStorage.getItem("tfm-theme");
-  if (savedTheme === "dark") {
-    root.setAttribute("data-theme", "dark");
-  } else {
-    root.setAttribute("data-theme", "light");
-  }
+  root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
   $("themeToggle").addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
@@ -106,53 +94,16 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- Scroll Reveal & KPI Count-Up ----------
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reveals = document.querySelectorAll(".reveal");
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach((el) => el.classList.add("visible"));
-  } else {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-    reveals.forEach((el) => obs.observe(el));
-  }
-
-  function animateCounters() {
-    if (reducedMotion) return;
-    document.querySelectorAll(".kpi-val[data-count]").forEach((el) => {
-      const target = Number(el.dataset.count);
-      const start = performance.now();
-      const dur = 850;
-      function tick(now) {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-  animateCounters();
-
-  // ---------- Bento Key Insights ----------
+  // ---------- Key Insights Grid ----------
   $("bentoGrid").innerHTML = D.tensions
     .map(
       (t) => `
-      <article class="bento-card accent-${esc(t.accent)} reveal visible">
-        <div class="bento-top">
-          <span class="bento-metric">${esc(t.metric)}</span>
-          <span class="bento-ref">${esc(t.ref)}</span>
+      <article class="insight-card">
+        <div class="insight-top">
+          <span class="insight-metric">${esc(t.metric)}</span>
+          <span class="insight-ref">${esc(t.ref)}</span>
         </div>
-        <span class="bento-label">${esc(t.label)}</span>
+        <span class="insight-label">${esc(t.label)}</span>
         <h3>${esc(t.title)}</h3>
         <p>${esc(t.summary)}</p>
       </article>`
@@ -182,7 +133,7 @@
       figImg.alt = `${f.num}: ${f.title}`;
       figImg.onload = () => figImg.classList.remove("fading");
       setTimeout(() => figImg.classList.remove("fading"), 120);
-    }, 90);
+    }, 80);
     $("figSectionPill").textContent = f.section;
     $("figTitle").textContent = `${f.num}: ${f.title}`;
     $("figCaption").textContent = f.caption;
@@ -195,11 +146,8 @@
   });
   $("figPrevBtn").addEventListener("click", () => selectFigure(activeFigIdx - 1));
   $("figNextBtn").addEventListener("click", () => selectFigure(activeFigIdx + 1));
-
-  // Initial caption fill
   selectFigure(0);
 
-  // Lightbox
   function updateLightboxContent() {
     const f = D.figures[activeFigIdx];
     $("lbTitle").textContent = `${f.num} — ${f.title}`;
@@ -257,7 +205,7 @@
     .map(
       (s) =>
         `<button class="filter-tab ${s === "all" ? "active" : ""}" data-stream="${esc(s)}" type="button">${esc(
-          s === "all" ? "All Streams" : s
+          s === "all" ? "All" : s
         )} <span class="tab-count">${streamCounts[s]}</span></button>`
     )
     .join("");
@@ -284,7 +232,7 @@
       });
     }
 
-    $("modelCount").textContent = `Showing ${list.length} of ${D.models.length} flagship models`;
+    $("modelCount").textContent = `Showing ${list.length} of ${D.models.length} models`;
     $("modelStreamTabs")
       .querySelectorAll(".filter-tab")
       .forEach((b) => b.classList.toggle("active", b.dataset.stream === modelState.stream));
@@ -296,12 +244,12 @@
         ? list
             .map(
               (m) => `
-          <article class="model-card c-${esc(m.streamColor)}">
+          <article class="model-card">
             <div class="model-head">
               <h3 class="model-name">${esc(m.name)}</h3>
-              <span class="venue-pill">${esc(m.venueYear)}</span>
+              <span class="venue-meta">${esc(m.venueYear)}</span>
             </div>
-            <span class="model-stream-tag tag-${esc(m.streamColor)}">${esc(m.stream)}</span>
+            <span class="stream-meta"><span class="stream-dot dot-${esc(m.streamColor)}"></span>${esc(m.stream)}</span>
             <dl class="model-specs">
               <dt>Scale</dt><dd>${esc(m.scale)}</dd>
               <dt>Source</dt><dd>${esc(m.source)}</dd>
@@ -321,8 +269,8 @@
           (m) => `
         <tr>
           <td><strong>${esc(m.name)}</strong></td>
-          <td><span class="model-stream-tag tag-${esc(m.streamColor)}">${esc(m.stream)}</span></td>
-          <td><span class="venue-pill">${esc(m.venueYear)}</span></td>
+          <td><span class="stream-meta"><span class="stream-dot dot-${esc(m.streamColor)}"></span>${esc(m.stream)}</span></td>
+          <td><span class="venue-meta">${esc(m.venueYear)}</span></td>
           <td>${esc(m.scale)}</td>
           <td>${esc(m.source)}</td>
           <td>${esc(m.architecture)}</td>
@@ -384,7 +332,6 @@
     });
   });
 
-  // Hero stream pill quick jumps
   document.querySelectorAll("[data-jump-stream]").forEach((btn) => {
     btn.addEventListener("click", () => {
       modelState.stream = btn.dataset.jumpStream;
@@ -420,7 +367,7 @@
         (b) => `
       <tr>
         <td><strong>${esc(b.name)}</strong></td>
-        <td><span class="venue-pill">${esc(b.venue)}</span></td>
+        <td><span class="venue-meta">${esc(b.venue)}</span></td>
         <td>${esc(b.scale)}</td>
         <td>${esc(b.split)}</td>
         <td>${esc(b.metrics)}</td>
@@ -454,7 +401,7 @@
   $("gapsGrid").innerHTML = D.gaps
     .map(
       (g) => `
-      <article class="gap-card g-${esc(g.accent)}">
+      <article class="gap-card">
         <div class="gap-head">
           <span class="gap-id">${esc(g.id)} · ${esc(g.rqs)}</span>
           <span class="gap-pillar">${esc(g.pillar)}</span>
@@ -467,7 +414,7 @@
     )
     .join("");
 
-  // ---------- 184-Paper Research Hub ----------
+  // ---------- 184-Paper Index ----------
   const paperState = {
     query: "",
     category: "all",
@@ -478,7 +425,6 @@
   };
   const paperByKey = new Map(D.papers.map((p) => [p.key, p]));
 
-  // Year buckets for interactive histogram
   const yearBuckets = ["≤2021", "2022", "2023", "2024", "2025", "2026"];
   const bucketMatch = (p, b) => (b === "≤2021" ? p.year <= 2021 : String(p.year) === b);
   const bucketCounts = yearBuckets.map((b) => ({
@@ -492,7 +438,7 @@
       (b) => `
       <button class="year-bar-btn" data-year="${esc(b.label)}" type="button" title="Filter to ${esc(b.label)} (${b.count} papers)">
         <span class="year-bar-count">${b.count}</span>
-        <span class="year-bar" style="height: ${Math.max(8, (b.count / maxBucket) * 62)}px"></span>
+        <span class="year-bar" style="height: ${Math.max(6, (b.count / maxBucket) * 58)}px"></span>
         <span class="year-bar-label">${esc(b.label)}</span>
       </button>`
     )
@@ -510,7 +456,7 @@
     });
 
   $("paperCategoryChips").innerHTML = [
-    `<button class="chip active" data-cat="all" type="button">All Categories (${D.papers.length})</button>`,
+    `<button class="chip active" data-cat="all" type="button">All (${D.papers.length})</button>`,
     ...D.categories.map(
       (c) => `<button class="chip" data-cat="${esc(c.label)}" type="button">${esc(c.num)}. ${esc(c.label.split(" ")[0].replace(/[,;:]+$/, ""))} (${c.count})</button>`
     ),
@@ -534,7 +480,6 @@
     else if (paperState.sort === "oldest") list = [...list].sort((a, b) => a.year - b.year || a.id - b.id);
     else if (paperState.sort === "alpha") list = [...list].sort((a, b) => a.shortName.localeCompare(b.shortName));
 
-    // Update UI indicators
     $("paperCount").textContent = `Showing ${list.length} of ${D.papers.length} papers`;
     $("paperSearchClear").classList.toggle("hidden", !paperState.query);
     $("clearYearBtn").classList.toggle("hidden", paperState.year === "all");
@@ -555,15 +500,15 @@
         <div class="paper-main">
           <div class="paper-meta-top">
             <span class="paper-short">${esc(p.shortName)}</span>
-            <span class="venue-pill">${esc(p.venue)} ${p.year}</span>
-            ${p.subcategory ? `<span class="paper-cat-tag">${esc(p.subcategory)}</span>` : ""}
+            <span class="venue-meta">${esc(p.venue)} ${p.year}</span>
+            ${p.subcategory ? `<span class="paper-subcat">· ${esc(p.subcategory)}</span>` : ""}
           </div>
           <p class="paper-title">${esc(p.title)}</p>
           <p class="paper-authors">${esc(p.firstAuthor)}</p>
         </div>
         <div class="paper-actions">
           ${p.links.map(linkBtn).join("")}
-          ${p.bibtex ? `<button class="lbtn lbtn-bib" data-bib="${esc(p.key)}" type="button" title="Copy BibTeX entry">BibTeX</button>` : ""}
+          ${p.bibtex ? `<button class="lbtn" data-bib="${esc(p.key)}" type="button" title="Copy BibTeX entry">BibTeX</button>` : ""}
         </div>
       </article>`;
 
@@ -574,7 +519,7 @@
         if (p.category !== prevCat) {
           prevCat = p.category;
           const cnt = list.filter((x) => x.category === prevCat).length;
-          html += `<div class="paper-group-head"><h3>${esc(p.categoryNum)}. ${esc(p.category)}</h3><span class="paper-group-sub">${cnt} papers</span></div>`;
+          html += `<div class="paper-group-head"><h3>${esc(p.categoryNum)}. ${esc(p.category)}</h3><span class="paper-group-sub">${cnt}</span></div>`;
         }
         html += rowHtml(p);
       }
@@ -604,34 +549,22 @@
     paperState.year = paperState.year === b.dataset.year ? "all" : b.dataset.year;
     renderPapers();
   });
-  $("clearYearBtn").addEventListener("click", () => {
-    paperState.year = "all";
-    renderPapers();
-  });
+  $("clearYearBtn").addEventListener("click", () => { paperState.year = "all"; renderPapers(); });
   $("paperCategoryChips").addEventListener("click", (e) => {
     const c = e.target.closest(".chip");
     if (!c) return;
     paperState.category = c.dataset.cat;
     renderPapers();
   });
-  $("paperSearch").addEventListener("input", (e) => {
-    paperState.query = e.target.value;
-    renderPapers();
-  });
+  $("paperSearch").addEventListener("input", (e) => { paperState.query = e.target.value; renderPapers(); });
   $("paperSearchClear").addEventListener("click", () => {
     paperState.query = "";
     $("paperSearch").value = "";
     renderPapers();
     $("paperSearch").focus();
   });
-  $("paperYearSelect").addEventListener("change", (e) => {
-    paperState.year = e.target.value;
-    renderPapers();
-  });
-  $("paperSortSelect").addEventListener("change", (e) => {
-    paperState.sort = e.target.value;
-    renderPapers();
-  });
+  $("paperYearSelect").addEventListener("change", (e) => { paperState.year = e.target.value; renderPapers(); });
+  $("paperSortSelect").addEventListener("change", (e) => { paperState.sort = e.target.value; renderPapers(); });
   $("paperGhOnly").addEventListener("click", (e) => {
     paperState.ghOnly = !paperState.ghOnly;
     e.currentTarget.classList.toggle("active", paperState.ghOnly);
@@ -654,12 +587,10 @@
 
   renderPapers();
 
-  // ---------- Citation Copy ----------
   $("copySurveyBibBtn").addEventListener("click", () => {
     copyText($("surveyBibCode").textContent.trim(), "Copied survey BibTeX!");
   });
 
-  // ---------- Global Keyboard Shortcuts ----------
   $("navSearchBtn").addEventListener("click", () => {
     document.getElementById("papers").scrollIntoView({ behavior: "smooth" });
     setTimeout(() => $("paperSearch").focus({ preventScroll: true }), 320);

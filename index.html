@@ -11,28 +11,20 @@
   <link rel="icon" type="image/png" href="assets/polyu_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site/styles.css" />
 </head>
 <body>
-  <!-- Reading Progress Bar -->
+  <!-- Thin Reading Progress Rule -->
   <div class="progress-track" aria-hidden="true">
     <div class="progress-bar" id="progressBar"></div>
   </div>
 
-  <!-- Sticky Frosted Navbar -->
+  <!-- Sticky Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="TFM Survey Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" opacity="0.95"/>
-            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" opacity="0.45"/>
-            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" opacity="0.45"/>
-            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" opacity="0.8"/>
-          </svg>
-        </span>
-        <span class="brand-text">TFM Survey</span>
+        <span class="brand-text">Tabular Foundation Models</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
@@ -46,169 +38,143 @@
 
       <div class="nav-actions">
         <button class="nav-search-btn" id="navSearchBtn" type="button" title="Search papers (Press /)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="nav-search-label">Search</span>
           <kbd>/</kbd>
         </button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <a class="icon-btn" href="https://github.com/Stephen-SMJ/TFMSurvey" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="View on GitHub">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
         </a>
         <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
     <div class="mobile-nav" id="mobileNav">
       <a href="#abstract">Abstract &amp; Insights</a>
-      <a href="#figures">Visual Gallery (7 Figs)</a>
-      <a href="#models">Flagship Models (37)</a>
+      <a href="#figures">Figures</a>
+      <a href="#models">Flagship Models</a>
       <a href="#ecosystem">Benchmarks &amp; Gaps</a>
-      <a href="#papers">Paper Hub (184)</a>
-      <a href="#cite">Citation &amp; BibTeX</a>
+      <a href="#papers">Paper Hub</a>
+      <a href="#cite">Citation</a>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="hero-badge reveal">
+        <div class="hero-institution">
           <img src="assets/polyu_logo.png" alt="The Hong Kong Polytechnic University" class="polyu-logo" />
-          <span class="badge-divider"></span>
-          <span class="badge-text">Comprehensive Academic Survey · December 2026</span>
+          <span class="inst-sep" aria-hidden="true"></span>
+          <span class="inst-label">Survey Paper · December 2026</span>
         </div>
 
-        <h1 class="hero-title reveal">
-          Tabular Foundation Models:<br />
-          <span class="title-accent">A Survey</span>
+        <h1 class="hero-title">
+          Tabular Foundation Models: <span class="title-accent">A Survey</span>
         </h1>
 
-        <p class="hero-subtitle reveal">
+        <p class="hero-subtitle">
           A unified theoretical, mechanistic, and empirical synthesis of amortized cross-table prediction—from synthetic priors and row-compressed Transformers to million-row inference, semantic encoding, and probabilistic reliability.
         </p>
 
-        <div class="hero-cta reveal">
+        <div class="hero-cta">
           <a href="https://github.com/Stephen-SMJ/TFMSurvey" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
-            GitHub Repository
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            GitHub
           </a>
-          <a href="#papers" class="btn btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-            Explore 184 Papers
-          </a>
-          <a href="#models" class="btn btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            Flagship Models
-          </a>
-          <a href="bibtex/references.bib" download class="btn btn-ghost">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            BibTeX
-          </a>
-          <span class="btn btn-disabled" title="arXiv link will be added upon public release">
-            arXiv · Coming Soon
-          </span>
+          <a href="#papers" class="btn btn-secondary">Explore 184 Papers</a>
+          <a href="#models" class="btn btn-secondary">Flagship Models</a>
+          <a href="bibtex/references.bib" download class="btn btn-ghost">Download BibTeX</a>
         </div>
 
-        <!-- Animated KPI Strip -->
-        <div class="kpi-grid reveal" id="kpiGrid">
-          <div class="kpi-card">
-            <div class="kpi-val" data-count="184">184</div>
-            <div class="kpi-label">Curated Papers</div>
-            <div class="kpi-sub">52 anchor PDFs verified</div>
+        <!-- Restrained Editorial Stats Strip -->
+        <div class="stats-strip" role="region" aria-label="Survey coverage statistics">
+          <div class="stat-item">
+            <span class="stat-num">184</span>
+            <span class="stat-label">Curated Papers</span>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-val" data-count="37">37</div>
-            <div class="kpi-label">Flagship TFMs</div>
-            <div class="kpi-sub">Across 4 research streams</div>
+          <div class="stat-item">
+            <span class="stat-num">37</span>
+            <span class="stat-label">Flagship Models</span>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-val" data-count="76">76</div>
-            <div class="kpi-label">GitHub Repos</div>
-            <div class="kpi-sub">100% HTTP-verified links</div>
+          <div class="stat-item">
+            <span class="stat-num">76</span>
+            <span class="stat-label">Verified GitHub Repos</span>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-val" data-count="23">23</div>
-            <div class="kpi-label">HuggingFace Hubs</div>
-            <div class="kpi-sub">Weights, datasets &amp; Spaces</div>
+          <div class="stat-item">
+            <span class="stat-num">23</span>
+            <span class="stat-label">HuggingFace Hubs</span>
           </div>
         </div>
 
         <!-- Hero Centerpiece: Figure 1 Evolution Tree -->
-        <figure class="hero-plate reveal">
+        <figure class="hero-plate">
           <div class="plate-frame" id="heroTreeTrigger" role="button" tabindex="0" aria-label="Zoom Figure 1 Evolution Tree">
             <img src="assets/fig1_evolution_tree.png" alt="Evolution of Tabular Foundation Models (2022–2026)" />
             <div class="plate-overlay">
-              <span class="zoom-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-                Inspect High-Res Figure
-              </span>
+              <span class="zoom-chip">Inspect full resolution</span>
             </div>
           </div>
           <figcaption class="hero-plate-caption">
-            <p><strong>Figure 1 · Evolution Lineage (2022–2026).</strong> Four research streams in Tabular Foundation Models. Click any stream pill to jump directly to its models:</p>
-            <div class="stream-pills">
-              <button class="stream-pill pill-cobalt" data-jump-stream="Synthetic Prior ICL" type="button"><span class="dot"></span>Synthetic Prior ICL</button>
-              <button class="stream-pill pill-teal" data-jump-stream="Real-Table & Hybrid" type="button"><span class="dot"></span>Real-Table &amp; Hybrid</button>
-              <button class="stream-pill pill-burgundy" data-jump-stream="Semantic & LLM" type="button"><span class="dot"></span>Semantic &amp; LLM</button>
-              <button class="stream-pill pill-ochre" data-jump-stream="Joint / Gen. & Hypernet" type="button"><span class="dot"></span>Joint / Gen. &amp; Hypernet</button>
+            <p><strong>Figure 1.</strong> Four research streams in Tabular Foundation Models (2022–2026). Select a stream to filter models below:</p>
+            <div class="stream-legend">
+              <button class="stream-link" data-jump-stream="Synthetic Prior ICL" type="button"><span class="stream-dot dot-cobalt"></span>Synthetic Prior ICL</button>
+              <button class="stream-link" data-jump-stream="Real-Table & Hybrid" type="button"><span class="stream-dot dot-teal"></span>Real-Table &amp; Hybrid</button>
+              <button class="stream-link" data-jump-stream="Semantic & LLM" type="button"><span class="stream-dot dot-burgundy"></span>Semantic &amp; LLM</button>
+              <button class="stream-link" data-jump-stream="Joint / Gen. & Hypernet" type="button"><span class="stream-dot dot-ochre"></span>Joint / Gen. &amp; Hypernet</button>
             </div>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Abstract & Core Tensions Bento Grid -->
+    <!-- Abstract & Core Tensions -->
     <section class="section" id="abstract">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">01 · Overview</span>
-          <h2>Abstract &amp; Core Findings</h2>
-          <p class="section-desc">Synthesizing theoretical boundaries, pretraining priors, architectures, and empirical regime limits across modern tabular foundation modeling.</p>
+        <div class="section-head">
+          <h2>Abstract &amp; Key Takeaways</h2>
+          <p class="section-desc">Theoretical foundations, pretraining priors, architectures, and empirical regime boundaries across modern tabular foundation modeling.</p>
         </div>
 
-        <article class="abstract-card reveal">
-          <div class="abstract-header">
-            <span class="abstract-tag">Abstract</span>
-            <span class="abstract-meta">The Hong Kong Polytechnic University · December 2026</span>
-          </div>
+        <article class="abstract-card">
           <p class="abstract-body">
             Tabular data remain the primary substrate for high-stakes predictive modeling across science, healthcare, finance, and enterprise analytics, yet long resisted the foundation-model paradigm due to cross-table schema heterogeneity, dual row–column permutation symmetry, and irregular feature interactions. Over the past few years, Tabular Foundation Models (TFMs) have emerged as a transformative alternative to per-dataset training, shifting tabular learning from isolated model fitting and hyperparameter tuning toward amortized cross-table prediction in a single forward pass or through lightweight adaptation. As the field rapidly matures, however, research has diversified across competing pretraining paradigms, architectural designs, inference-time compute strategies, and evaluation regimes, leaving key questions open regarding where generalization originates, how models operate internally, and when they reliably surpass established tabular learners. This survey presents a comprehensive and systematic review of Tabular Foundation Models. We begin by establishing a unified task-conditioned predictive formulation and theoretical grounding that connect Bayesian posterior approximation with frequentist localization. We then introduce a structured taxonomy spanning four core pillars: pretraining paradigms and prior design, symmetry-preserving and scalable architectures alongside mechanistic interpretability, inference and test-time adaptation mechanisms, and extensions to temporal, relational, and specialized domains. Finally, we synthesize empirical evidence across standard, non-IID, and probabilistic reliability benchmarks to delineate practical advantage boundaries, and outline open challenges and principled research directions toward trustworthy tabular intelligence.
           </p>
+          <div class="abstract-meta-links">
+            <div><strong>Website:</strong> <a href="https://stephen-smj.github.io/TFMSurvey/" target="_blank" rel="noopener noreferrer">stephen-smj.github.io/TFMSurvey</a></div>
+            <div><strong>GitHub:</strong> <a href="https://github.com/Stephen-SMJ/TFMSurvey" target="_blank" rel="noopener noreferrer">github.com/Stephen-SMJ/TFMSurvey</a></div>
+          </div>
         </article>
 
-        <div class="bento-grid" id="bentoGrid"></div>
+        <div class="insights-grid" id="bentoGrid"></div>
       </div>
     </section>
 
     <!-- Interactive 7-Figure Visual Gallery -->
     <section class="section section-alt" id="figures">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">02 · Visual Companion</span>
-          <h2>Interactive Survey Figures</h2>
-          <p class="section-desc">All seven vector-rendered diagrams from the survey manuscript—click any tab to explore, or open the fullscreen zoomable lightbox.</p>
+        <div class="section-head">
+          <h2>Survey Figures</h2>
+          <p class="section-desc">Seven vector-rendered diagrams from the manuscript. Switch tabs to inspect each figure or open the fullscreen lightbox.</p>
         </div>
 
-        <div class="gallery-tabs reveal" id="galleryTabs" role="tablist" aria-label="Survey figures"></div>
+        <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Survey figures"></div>
 
-        <div class="gallery-stage reveal">
+        <div class="gallery-stage">
           <div class="gallery-meta-bar">
             <div class="gallery-title-wrap">
-              <span class="gallery-section-pill" id="figSectionPill">§1 Introduction</span>
+              <span class="gallery-section-ref" id="figSectionPill">§1 Introduction</span>
               <h3 id="figTitle">Four Research Streams in Tabular Foundation Models</h3>
             </div>
             <div class="gallery-controls">
               <button class="btn btn-sm btn-ghost" id="figPrevBtn" type="button" title="Previous figure (←)">← Prev</button>
               <button class="btn btn-sm btn-ghost" id="figNextBtn" type="button" title="Next figure (→)">Next →</button>
-              <button class="btn btn-sm btn-primary" id="figZoomBtn" type="button">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-                Zoom Lightbox
-              </button>
+              <button class="btn btn-sm btn-secondary" id="figZoomBtn" type="button">Zoom</button>
             </div>
           </div>
 
@@ -224,21 +190,20 @@
     <!-- Flagship Model Explorer -->
     <section class="section" id="models">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">03 · Model Landscape</span>
-          <h2>Flagship Model Explorer</h2>
-          <p class="section-desc">Compare all 37 representative models from the 2022–2026 evolution tree by pretraining stream, architecture, scale, access, and official code or weights.</p>
+        <div class="section-head">
+          <h2>Flagship Models</h2>
+          <p class="section-desc">Compare all 37 representative models from the 2022–2026 evolution tree by pretraining stream, architecture, scale, access, and official links.</p>
         </div>
 
-        <div class="toolbar reveal">
+        <div class="toolbar">
           <div class="filter-tabs" id="modelStreamTabs" role="tablist" aria-label="Filter models by stream"></div>
           <div class="toolbar-row">
             <div class="search-box">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input type="text" id="modelSearch" placeholder="Filter by model, architecture, or source..." autocomplete="off" />
             </div>
             <div class="toggle-group">
-              <button class="chip-toggle" id="modelGhOnly" type="button">GitHub Only</button>
+              <button class="chip-toggle" id="modelGhOnly" type="button">GitHub</button>
               <button class="chip-toggle" id="modelHfOnly" type="button">HuggingFace</button>
             </div>
             <div class="view-switch" role="group" aria-label="Switch model layout">
@@ -273,16 +238,15 @@
     <!-- Benchmarks, Open-Source Ecosystem & Open Challenges Hub -->
     <section class="section section-alt" id="ecosystem">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">04 · Evaluation &amp; Roadmap</span>
-          <h2>Benchmarks, Ecosystem &amp; Open Challenges</h2>
-          <p class="section-desc">Explore major regime-stratified benchmarks, open-source software ecosystems, and the six foundational research gaps shaping future TFM work.</p>
+        <div class="section-head">
+          <h2>Benchmarks, Libraries &amp; Open Challenges</h2>
+          <p class="section-desc">Major regime-stratified benchmarks, open-source software ecosystems, and six research gaps shaping future TFM work.</p>
         </div>
 
-        <div class="hub-tabs reveal" role="tablist" aria-label="Evaluation and roadmap sections">
-          <button class="hub-tab active" data-hub="benchmarks" type="button">Major Benchmarks <span class="tab-count">11</span></button>
-          <button class="hub-tab" data-hub="libraries" type="button">Open-Source Libraries <span class="tab-count">11</span></button>
-          <button class="hub-tab" data-hub="gaps" type="button">Open Challenges (GAP-01–06) <span class="tab-count">6</span></button>
+        <div class="hub-tabs" role="tablist" aria-label="Evaluation and roadmap sections">
+          <button class="hub-tab active" data-hub="benchmarks" type="button">Benchmarks <span class="tab-count">11</span></button>
+          <button class="hub-tab" data-hub="libraries" type="button">Libraries <span class="tab-count">11</span></button>
+          <button class="hub-tab" data-hub="gaps" type="button">Open Challenges <span class="tab-count">6</span></button>
         </div>
 
         <!-- Tab: Benchmarks -->
@@ -321,30 +285,29 @@
     <!-- Complete 184-Paper Research Hub -->
     <section class="section" id="papers">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">05 · Complete Bibliography</span>
-          <h2>Curated Paper Hub</h2>
-          <p class="section-desc">Every work synthesized in <em>Tabular Foundation Models: A Survey</em>—search instantly, filter by topic, year, or code availability, and copy exact BibTeX per entry.</p>
+        <div class="section-head">
+          <h2>Paper Index</h2>
+          <p class="section-desc">All 184 works synthesized in the survey. Filter by topic, year, or code availability, and copy exact BibTeX per entry.</p>
         </div>
 
         <!-- Interactive Year Histogram -->
-        <div class="timeline-card reveal">
+        <div class="timeline-card">
           <div class="timeline-head">
             <div>
               <span class="timeline-title">Publication Timeline</span>
-              <span class="timeline-sub">Click a bar to filter by year</span>
+              <span class="timeline-sub">Select a year bar to filter</span>
             </div>
-            <button class="btn btn-xs btn-ghost hidden" id="clearYearBtn" type="button">Clear year filter</button>
+            <button class="btn btn-xs btn-ghost hidden" id="clearYearBtn" type="button">Clear year</button>
           </div>
           <div class="year-chart" id="yearChart" role="group" aria-label="Filter papers by publication year"></div>
         </div>
 
         <!-- Filter Controls -->
-        <div class="toolbar paper-toolbar reveal">
+        <div class="toolbar paper-toolbar">
           <div class="toolbar-row">
             <div class="search-box search-box-lg">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" id="paperSearch" placeholder="Search 184 papers by title, model, author, or venue... (Press /)" autocomplete="off" />
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="paperSearch" placeholder="Search 184 papers by title, author, venue... (/)" autocomplete="off" />
               <button class="search-clear hidden" id="paperSearchClear" type="button" aria-label="Clear search">×</button>
             </div>
             <select class="select-ctrl" id="paperYearSelect" aria-label="Filter by year">
@@ -364,7 +327,7 @@
             <div class="toggle-group">
               <button class="chip-toggle" id="paperGhOnly" type="button">Has GitHub (76)</button>
               <button class="chip-toggle" id="paperHfOnly" type="button">Has HuggingFace (23)</button>
-              <button class="btn btn-xs btn-ghost" id="paperResetBtn" type="button">Reset Filters</button>
+              <button class="btn btn-xs btn-ghost" id="paperResetBtn" type="button">Reset</button>
             </div>
             <div class="result-meta" id="paperCount">Showing 184 of 184 papers</div>
           </div>
@@ -381,17 +344,16 @@
     <!-- Citation Section -->
     <section class="section section-alt" id="cite">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">06 · Cite This Survey</span>
-          <h2>Citation &amp; Resources</h2>
-          <p class="section-desc">Use the BibTeX entry below to cite the survey, or download the full 188-entry verified bibliography.</p>
+        <div class="section-head">
+          <h2>Citation</h2>
+          <p class="section-desc">BibTeX entry for the survey and downloadable full bibliography (188 verified entries).</p>
         </div>
 
-        <div class="cite-card reveal">
+        <div class="cite-card">
           <div class="cite-card-head">
             <span class="cite-label">BibTeX</span>
             <div class="cite-actions">
-              <a href="bibtex/references.bib" download class="btn btn-xs btn-ghost">Download Full references.bib</a>
+              <a href="bibtex/references.bib" download class="btn btn-xs btn-ghost">Download references.bib</a>
               <button class="btn btn-xs btn-primary" id="copySurveyBibBtn" type="button">Copy BibTeX</button>
             </div>
           </div>
@@ -413,15 +375,15 @@
         <img src="assets/polyu_logo.png" alt="PolyU" class="footer-logo" />
         <div>
           <div class="footer-title">Tabular Foundation Models: A Survey</div>
-          <div class="footer-sub">The Hong Kong Polytechnic University · MIT License · Updated December 2026</div>
+          <div class="footer-sub">The Hong Kong Polytechnic University · MIT License · December 2026</div>
         </div>
       </div>
       <div class="footer-links">
         <a href="https://github.com/Stephen-SMJ/TFMSurvey" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/Stephen-SMJ/TFMSurvey/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
         <a href="bibtex/references.bib" download>BibTeX</a>
-        <a href="https://github.com/Stephen-SMJ/TFMSurvey/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-        <a href="#top">Back to Top ↑</a>
+        <a href="https://github.com/Stephen-SMJ/TFMSurvey/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+        <a href="#top">Top ↑</a>
       </div>
     </div>
   </footer>
