@@ -23,7 +23,7 @@
 
 ## 🚀 News
 
-- **[2026-12]** Launched the interactive **Project Website** (`index.html` / GitHub Pages) featuring a 7-figure zoomable visual gallery, 37-model explorer, benchmarks & research-gap hub, and searchable 184-paper bibliography with one-click BibTeX copy.
+- **[2026-12]** Launched the interactive **Project Website** (`index.html` / GitHub Pages) featuring a 6-figure zoomable visual gallery, 37-model explorer, benchmarks & research-gap hub, and searchable 184-paper bibliography with one-click BibTeX copy.
 - **[2026-12]** Initial public release of the **TFMSurvey** repository accompanying *Tabular Foundation Models: A Survey* (**184** cited papers, **37** flagship models across four streams, **76** papers with verified GitHub repos, **23** with HuggingFace checkpoints/spaces/leaderboards).
 - **[2026-12]** Completed primary-PDF verification across **52** core anchor papers (30 formally published, 20 arXiv technical reports, 1 NeurIPS 2026 camera-ready, 1 Just Accepted) and curated traceable BibTeX in [`bibtex/references.bib`](bibtex/references.bib).
 
@@ -126,7 +126,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabPFN v1</b></td>
     <td align="center">ICLR 2023</td>
-    <td align="center">~26M · ≤1K×100</td>
+    <td align="center">26M · ≤1K×100</td>
     <td align="center">Synth (SCM+BNN)</td>
     <td align="center">Row-token TF</td>
     <td align="center">Open</td>
@@ -144,7 +144,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabPFN v2</b></td>
     <td align="center">Nature 2025</td>
-    <td align="center">7–11M · ≤10K×500</td>
+    <td align="center">7M / 11M · ≤10K×500</td>
     <td align="center">Synth (100M SCM)</td>
     <td align="center">2D cell-axial</td>
     <td align="center">Open</td>
@@ -162,7 +162,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabPFN-2.5</b></td>
     <td align="center">arXiv 2025</td>
-    <td align="center">18–24L · 100K×2K</td>
+    <td align="center">11M / 10M · 100K×2K</td>
     <td align="center">Synth (+Real FT)</td>
     <td align="center">Enhanced 2D cell-axial</td>
     <td align="center">NC / Open</td>
@@ -189,7 +189,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabPFN-3</b></td>
     <td align="center">arXiv 2026</td>
-    <td align="center">Scaled · 1M×200</td>
+    <td align="center">53M / 58M · 1M×200</td>
     <td align="center">Synth (extended)</td>
     <td align="center">Row-comp + 1-KV MQA</td>
     <td align="center">API / NC</td>
@@ -198,7 +198,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabICLv2</b></td>
     <td align="center">ICML 2026</td>
-    <td align="center">~27M · 1M rows</td>
+    <td align="center">~28M · 1M rows</td>
     <td align="center">Synth (Muon)</td>
     <td align="center">Early-y + QASSMax</td>
     <td align="center">Open</td>
@@ -216,7 +216,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabPFN-3.5</b></td>
     <td align="center">arXiv 2026</td>
-    <td align="center">2× width · 1M×6K</td>
+    <td align="center">220M / 84M · 1M×6K</td>
     <td align="center">Synth (non-IID)</td>
     <td align="center">Gen-3 + Fast/Plus</td>
     <td align="center">API / NC</td>
@@ -225,7 +225,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabAbax</b></td>
     <td align="center">arXiv 2026</td>
-    <td align="center">~27M · Large</td>
+    <td align="center">29M / 30M · Large</td>
     <td align="center">Synth (Dirichlet)</td>
     <td align="center">Fourier + 2-pass Col–Row</td>
     <td align="center">Open</td>
@@ -252,7 +252,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>Seldon</b></td>
     <td align="center">arXiv 2026</td>
-    <td align="center">27/213M</td>
+    <td align="center">27M / 213M</td>
     <td align="center">Synth (private)</td>
     <td align="center">Interleaved Col–Row ISAB</td>
     <td align="center">Open / API</td>
@@ -380,7 +380,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>TabSTAR</b></td>
     <td align="center">NeurIPS 2025</td>
-    <td align="center">E5 + TF</td>
+    <td align="center">47M · Text-rich</td>
     <td align="center">Real (text+num)</td>
     <td align="center">Unfrozen E5 + target tok</td>
     <td align="center">Open</td>
@@ -417,7 +417,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>MotherNet</b></td>
     <td align="center">ICLR 2025</td>
-    <td align="center">Hyper-TF</td>
+    <td align="center">89M · ≤5K</td>
     <td align="center">Synth (SCM+BNN)</td>
     <td align="center">Support TF → child MLP</td>
     <td align="center">Open</td>
@@ -426,7 +426,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>LimiX</b></td>
     <td align="center">arXiv 2025</td>
-    <td align="center">2M–Scaled</td>
+    <td align="center">16M · Broad</td>
     <td align="center">Synth SCMs</td>
     <td align="center">Dual-axis + mask tokens</td>
     <td align="center">Apache</td>
@@ -435,7 +435,7 @@ Overview of **37** representative models across the four research streams in the
   <tr>
     <td align="left"><b>LimiX-2</b></td>
     <td align="center">ICML 2026</td>
-    <td align="center">Scaled · Joint</td>
+    <td align="center">13–406M · Joint</td>
     <td align="center">Synth SCMs (CCMM)</td>
     <td align="center">Contextual mech. net</td>
     <td align="center">Apache</td>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tabular Foundation Models: A Survey</title>
-  <meta name="description" content="Comprehensive academic survey, interactive flagship model explorer, 7-figure visual gallery, benchmarks, and 184-paper bibliography on Tabular Foundation Models (2022–2026)." />
+  <meta name="description" content="Comprehensive academic survey, interactive flagship model explorer, 6-figure visual gallery, benchmarks, and 184-paper bibliography on Tabular Foundation Models (2022–2026)." />
   <meta property="og:title" content="Tabular Foundation Models: A Survey" />
   <meta property="og:description" content="A unified academic survey, interactive model explorer, benchmarks, and curated 184-paper hub for Tabular Foundation Models." />
   <meta property="og:image" content="assets/fig1_evolution_tree.png" />
@@ -55,7 +55,7 @@
       </div>
     </div>
     <div class="mobile-nav" id="mobileNav">
-      <a href="#abstract">Abstract &amp; Insights</a>
+      <a href="#abstract">Abstract</a>
       <a href="#figures">Figures</a>
       <a href="#models">Flagship Models</a>
       <a href="#ecosystem">Benchmarks &amp; Gaps</a>
@@ -71,7 +71,7 @@
         <div class="hero-institution">
           <img src="assets/polyu_logo.png" alt="The Hong Kong Polytechnic University" class="polyu-logo" />
           <span class="inst-sep" aria-hidden="true"></span>
-          <span class="inst-label">Survey Paper · December 2026</span>
+          <span class="inst-label">Last Updated · December 2026</span>
         </div>
 
         <h1 class="hero-title">
@@ -137,21 +137,19 @@
     <section class="section" id="abstract">
       <div class="container">
         <div class="section-head">
-          <h2>Abstract &amp; Key Takeaways</h2>
+          <h2>Abstract</h2>
           <p class="section-desc">Theoretical foundations, pretraining priors, architectures, and empirical regime boundaries across modern tabular foundation modeling.</p>
         </div>
 
         <article class="abstract-card">
           <p class="abstract-body">
-            Tabular data remain the primary substrate for high-stakes predictive modeling across science, healthcare, finance, and enterprise analytics, yet long resisted the foundation-model paradigm due to cross-table schema heterogeneity, dual row–column permutation symmetry, and irregular feature interactions. Over the past few years, Tabular Foundation Models (TFMs) have emerged as a transformative alternative to per-dataset training, shifting tabular learning from isolated model fitting and hyperparameter tuning toward amortized cross-table prediction in a single forward pass or through lightweight adaptation. As the field rapidly matures, however, research has diversified across competing pretraining paradigms, architectural designs, inference-time compute strategies, and evaluation regimes, leaving key questions open regarding where generalization originates, how models operate internally, and when they reliably surpass established tabular learners. This survey presents a comprehensive and systematic review of Tabular Foundation Models. We begin by establishing a unified task-conditioned predictive formulation and theoretical grounding that connect Bayesian posterior approximation with frequentist localization. We then introduce a structured taxonomy spanning four core pillars: pretraining paradigms and prior design, symmetry-preserving and scalable architectures alongside mechanistic interpretability, inference and test-time adaptation mechanisms, and extensions to temporal, relational, and specialized domains. Finally, we synthesize empirical evidence across standard, non-IID, and probabilistic reliability benchmarks to delineate practical advantage boundaries, and outline open challenges and principled research directions toward trustworthy tabular intelligence.
+            Tabular data remain the primary substrate for high-stakes predictive modeling across science, healthcare, finance, and enterprise analytics, yet long resisted the foundation-model paradigm because of cross-table schema heterogeneity, dual row–column permutation symmetry, and irregular feature interactions. Over the past four years, Tabular Foundation Models (TFMs) have shifted tabular learning from isolated per-dataset fitting and hyperparameter tuning toward amortized cross-table prediction in a single forward pass or through lightweight adaptation. This survey establishes a unified task-conditioned predictive formulation and compares prior design, symmetry-preserving and scalable architectures, mechanistic interpretability, inference-time adaptation, structured task extensions, and regime-stratified evaluation within one framework. Synthesizing controlled ablations and late-2026 benchmarks reveals three central findings. First, synthetic prior utility depends on generator complementarity rather than standalone strength, while third-generation row-compressed encoders with length-stabilized attention scale to one million rows yet execute qualitatively distinct internal readouts. Second, empirical dominance follows a clear regime boundary, with frozen TFMs leading on small-to-medium IID tables up to 100K rows while tuned tree ensembles and specialized deep tabular learners remain competitive or superior above 100K rows and under temporal or entity-grouped shifts. Third, point-prediction accuracy decouples sharply from probabilistic reliability, motivating proper-score evaluation, subgroup coverage audits, and local recalibration alongside six concrete research directions for trustworthy tabular intelligence.
           </p>
           <div class="abstract-meta-links">
             <div><strong>Website:</strong> <a href="https://stephen-smj.github.io/TFMSurvey/" target="_blank" rel="noopener noreferrer">stephen-smj.github.io/TFMSurvey</a></div>
             <div><strong>GitHub:</strong> <a href="https://github.com/Stephen-SMJ/TFMSurvey" target="_blank" rel="noopener noreferrer">github.com/Stephen-SMJ/TFMSurvey</a></div>
           </div>
         </article>
-
-        <div class="insights-grid" id="bentoGrid"></div>
       </div>
     </section>
 
@@ -160,7 +158,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Survey Figures</h2>
-          <p class="section-desc">Seven vector-rendered diagrams from the manuscript. Switch tabs to inspect each figure or open the fullscreen lightbox.</p>
+          <p class="section-desc">Six vector-rendered diagrams from the manuscript. Switch tabs to inspect each figure or open the fullscreen lightbox.</p>
         </div>
 
         <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Survey figures"></div>

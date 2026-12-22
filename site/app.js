@@ -94,23 +94,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- Key Insights Grid ----------
-  $("bentoGrid").innerHTML = D.tensions
-    .map(
-      (t) => `
-      <article class="insight-card">
-        <div class="insight-top">
-          <span class="insight-metric">${esc(t.metric)}</span>
-          <span class="insight-ref">${esc(t.ref)}</span>
-        </div>
-        <span class="insight-label">${esc(t.label)}</span>
-        <h3>${esc(t.title)}</h3>
-        <p>${esc(t.summary)}</p>
-      </article>`
-    )
-    .join("");
-
-  // ---------- Interactive 7-Figure Gallery & Lightbox ----------
+  // ---------- Interactive 6-Figure Gallery & Lightbox ----------
   let activeFigIdx = 0;
   let lbZoom = 1;
   const galleryTabs = $("galleryTabs");
@@ -403,7 +387,7 @@
       (g) => `
       <article class="gap-card">
         <div class="gap-head">
-          <span class="gap-id">${esc(g.id)} · ${esc(g.rqs)}</span>
+          <span class="gap-id">Challenge ${esc(g.id)}</span>
           <span class="gap-pillar">${esc(g.pillar)}</span>
         </div>
         <h3>${esc(g.title)}</h3>
