@@ -94,13 +94,17 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- Interactive 6-Figure Gallery & Lightbox ----------
+  // ---------- Interactive Figure Gallery & Lightbox ----------
+  const heroFigure = D.figures[0];
+  const galleryFigures = D.figures.slice(1);
   let activeFigIdx = 0;
+  let lbFigures = galleryFigures;
+  let lbIdx = 0;
   let lbZoom = 1;
   const galleryTabs = $("galleryTabs");
   const figImg = $("figImg");
 
-  galleryTabs.innerHTML = D.figures
+  galleryTabs.innerHTML = galleryFigures
     .map(
       (f, i) =>
         `<button class="gallery-tab ${i === 0 ? "active" : ""}" data-fig="${i}" type="button" role="tab">${esc(f.tab)}</button>`
@@ -108,20 +112,19 @@
     .join("");
 
   function selectFigure(idx) {
-    activeFigIdx = (idx + D.figures.length) % D.figures.length;
-    const f = D.figures[activeFigIdx];
+    activeFigIdx = (idx + galleryFigures.length) % galleryFigures.length;
+    const f = galleryFigures[activeFigIdx];
     galleryTabs.querySelectorAll(".gallery-tab").forEach((b, i) => b.classList.toggle("active", i === activeFigIdx));
     figImg.classList.add("fading");
     setTimeout(() => {
       figImg.src = f.src;
-      figImg.alt = `${f.num}: ${f.title}`;
+      figImg.alt = f.title;
       figImg.onload = () => figImg.classList.remove("fading");
       setTimeout(() => figImg.classList.remove("fading"), 120);
     }, 80);
     $("figSectionPill").textContent = f.section;
-    $("figTitle").textContent = `${f.num}: ${f.title}`;
+    $("figTitle").textContent = f.title;
     $("figCaption").textContent = f.caption;
-    if (!$("lightbox").classList.contains("hidden")) updateLightboxContent();
   }
 
   galleryTabs.addEventListener("click", (e) => {
@@ -133,8 +136,8 @@
   selectFigure(0);
 
   function updateLightboxContent() {
-    const f = D.figures[activeFigIdx];
-    $("lbTitle").textContent = `${f.num} — ${f.title}`;
+    const f = lbFigures[lbIdx];
+    $("lbTitle").textContent = f.title;
     $("lbImg").src = f.src;
     $("lbImg").alt = f.title;
     $("lbCaption").textContent = f.caption;
@@ -144,27 +147,33 @@
     $("lbMat").style.transform = `scale(${lbZoom})`;
     $("lbZoomReadout").textContent = `${Math.round(lbZoom * 100)}%`;
   }
-  function openLightbox(idx) {
-    if (typeof idx === "number") selectFigure(idx);
+  function openLightbox(list, idx) {
+    lbFigures = list;
+    lbIdx = (idx + lbFigures.length) % lbFigures.length;
     lbZoom = 1;
     updateLightboxContent();
     $("lightbox").classList.remove("hidden");
     document.body.style.overflow = "hidden";
+  }
+  function stepLightbox(delta) {
+    lbIdx = (lbIdx + delta + lbFigures.length) % lbFigures.length;
+    lbZoom = 1;
+    updateLightboxContent();
   }
   function closeLightbox() {
     $("lightbox").classList.add("hidden");
     document.body.style.overflow = "";
   }
 
-  $("figZoomBtn").addEventListener("click", () => openLightbox(activeFigIdx));
-  $("galleryPlate").addEventListener("click", () => openLightbox(activeFigIdx));
-  $("galleryPlate").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(activeFigIdx); } });
-  $("heroTreeTrigger").addEventListener("click", () => openLightbox(0));
-  $("heroTreeTrigger").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(0); } });
+  $("figZoomBtn").addEventListener("click", () => openLightbox(galleryFigures, activeFigIdx));
+  $("galleryPlate").addEventListener("click", () => openLightbox(galleryFigures, activeFigIdx));
+  $("galleryPlate").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(galleryFigures, activeFigIdx); } });
+  $("heroTreeTrigger").addEventListener("click", () => openLightbox([heroFigure, ...galleryFigures], 0));
+  $("heroTreeTrigger").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox([heroFigure, ...galleryFigures], 0); } });
 
   $("lbClose").addEventListener("click", closeLightbox);
-  $("lbPrev").addEventListener("click", () => { lbZoom = 1; selectFigure(activeFigIdx - 1); });
-  $("lbNext").addEventListener("click", () => { lbZoom = 1; selectFigure(activeFigIdx + 1); });
+  $("lbPrev").addEventListener("click", () => stepLightbox(-1));
+  $("lbNext").addEventListener("click", () => stepLightbox(1));
   $("lbZoomIn").addEventListener("click", () => { lbZoom = Math.min(3, +(lbZoom + 0.25).toFixed(2)); applyLbZoom(); });
   $("lbZoomOut").addEventListener("click", () => { lbZoom = Math.max(0.5, +(lbZoom - 0.25).toFixed(2)); applyLbZoom(); });
   $("lbZoomReset").addEventListener("click", () => { lbZoom = 1; applyLbZoom(); });
@@ -584,8 +593,8 @@
     const lbOpen = !$("lightbox").classList.contains("hidden");
     if (lbOpen) {
       if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") { lbZoom = 1; selectFigure(activeFigIdx - 1); }
-      else if (e.key === "ArrowRight") { lbZoom = 1; selectFigure(activeFigIdx + 1); }
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
       else if (e.key === "+" || e.key === "=") { lbZoom = Math.min(3, +(lbZoom + 0.25).toFixed(2)); applyLbZoom(); }
       else if (e.key === "-") { lbZoom = Math.max(0.5, +(lbZoom - 0.25).toFixed(2)); applyLbZoom(); }
       else if (e.key === "0") { lbZoom = 1; applyLbZoom(); }

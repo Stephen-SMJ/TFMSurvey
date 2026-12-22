@@ -24,16 +24,16 @@ window.TFM_DATA = {
     {
       "id": "fig2",
       "num": "Figure 2",
-      "tab": "Fig. 2 · Formulation",
+      "tab": "Pretraining & Deployment",
       "section": "§2 Foundations",
-      "title": "Unified Task-Conditioned Predictive Interface",
+      "title": "Cross-Table Pretraining and Deployment",
       "src": "assets/fig2_formulation.png",
       "caption": "Cross-table pretraining and deployment under a single visible query Qᵢ = (xᵢ). (a) The query can guide context construction while its target enters only the loss. (b) Frozen ICL, retrieval localization, hypernetwork weight generation, and fine-tuning represent distinct adaptation paths that can also be composed."
     },
     {
       "id": "fig3",
       "num": "Figure 3",
-      "tab": "Fig. 3 · Taxonomy",
+      "tab": "Taxonomy",
       "section": "§3 Taxonomy",
       "title": "Four Design Axes & Six Auditable System Components",
       "src": "assets/fig3_taxonomy.png",
@@ -42,7 +42,7 @@ window.TFM_DATA = {
     {
       "id": "fig4",
       "num": "Figure 4",
-      "tab": "Fig. 4 · Priors",
+      "tab": "Synthetic Priors",
       "section": "§4 Pretraining",
       "title": "Synthetic Task Generation, Activation Diversity & Shifts",
       "src": "assets/fig4_priors.png",
@@ -51,7 +51,7 @@ window.TFM_DATA = {
     {
       "id": "fig5",
       "num": "Figure 5",
-      "tab": "Fig. 5 · Architectures",
+      "tab": "Attention Topologies",
       "section": "§5 Architectures",
       "title": "Attention Topologies & Emergent Surrogate Readouts",
       "src": "assets/fig5_architectures.png",
@@ -60,7 +60,7 @@ window.TFM_DATA = {
     {
       "id": "fig6",
       "num": "Figure 6",
-      "tab": "Fig. 6 · Serving Cost",
+      "tab": "Serving Cost",
       "section": "§6 Inference",
       "title": "Serving Time Decomposition & State Reuse Across Batches",
       "src": "assets/fig6_serving_cost.png",
