@@ -1,6 +1,7 @@
 <h1 align="center">Tabular Foundation Models: A Survey</h1>
 
 <p align="center">
+  <a href="https://stephen-smj.github.io/TFMSurvey/"><img src="https://img.shields.io/badge/Website-Interactive_Hub-A51C30?style=flat-square" alt="Website"/></a>
   <a href="https://awesome.re"><img src="https://img.shields.io/badge/Awesome-TFM_Survey-A51C30?style=flat-square" alt="Awesome"/></a>
   <img src="https://img.shields.io/badge/PolyU-Survey_2026-A51C30?style=flat-square" alt="PolyU Survey"/>
   <img src="https://img.shields.io/badge/Papers-184%2B-1E5AA8?style=flat-square" alt="Papers"/>
@@ -16,12 +17,13 @@
 
 > A curated collection of papers, open-source repositories, model checkpoints, benchmarks, and resources for **Tabular Foundation Models (TFMs)**.
 >
-> The taxonomy and paper organization follow our survey **"Tabular Foundation Models: A Survey"** (The Hong Kong Polytechnic University, December 2026) — [[Paper / arXiv (Coming Soon)](#)] [[BibTeX](bibtex/references.bib)].
+> The taxonomy and paper organization follow our survey **"Tabular Foundation Models: A Survey"** (The Hong Kong Polytechnic University, December 2026) — [[Website](https://stephen-smj.github.io/TFMSurvey/)] [[Paper / arXiv (Coming Soon)](#)] [[BibTeX](bibtex/references.bib)].
 >
 > Spot a missing paper, broken link, or new checkpoint? Please open an issue or submit a pull request following [CONTRIBUTING.md](CONTRIBUTING.md)!
 
 ## 🚀 News
 
+- **[2026-12]** Launched the interactive **Project Website** (`index.html` / GitHub Pages) featuring a 7-figure zoomable visual gallery, 37-model explorer, benchmarks & research-gap hub, and searchable 184-paper bibliography with one-click BibTeX copy.
 - **[2026-12]** Initial public release of the **TFMSurvey** repository accompanying *Tabular Foundation Models: A Survey* (**184** cited papers, **37** flagship models across four streams, **76** papers with verified GitHub repos, **23** with HuggingFace checkpoints/spaces/leaderboards).
 - **[2026-12]** Completed primary-PDF verification across **52** core anchor papers (30 formally published, 20 arXiv technical reports, 1 NeurIPS 2026 camera-ready, 1 Just Accepted) and curated traceable BibTeX in [`bibtex/references.bib`](bibtex/references.bib).
 
